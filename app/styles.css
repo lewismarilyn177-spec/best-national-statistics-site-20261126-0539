@@ -1,0 +1,110 @@
+/* NusaData — Indonesia Statistics Atlas: shared design system.
+   Original identity: deep-teal ink, warm sand background, coral accent. */
+:root {
+  --ink: #14343b;
+  --ink-soft: #3d5a60;
+  --bg: #f7f3ea;
+  --card: #ffffff;
+  --line: #e2dccb;
+  --teal: #0e7c7b;
+  --coral: #e4572e;
+  --gold: #b8860b;
+  --slate: #4a6fa5;
+  --plum: #8e4a8e;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+}
+header.site {
+  background: linear-gradient(120deg, #0e3d42, #0e7c7b 70%, #128a72);
+  color: #f4efe2;
+  padding: 1.1rem 1.2rem 0.9rem;
+}
+header.site .mast {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1rem;
+}
+header.site h1 { margin: 0; font-size: 1.45rem; letter-spacing: 0.4px; }
+header.site .tagline { font-size: 0.85rem; opacity: 0.85; }
+header.site .stamp { margin-left: auto; font-size: 0.78rem; opacity: 0.8; }
+nav.chips {
+  display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.8rem;
+}
+nav.chips a {
+  color: #f4efe2; text-decoration: none; font-size: 0.88rem; font-weight: 600;
+  padding: 0.34rem 0.85rem; border-radius: 999px;
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
+}
+nav.chips a[aria-current="page"] { background: #f4efe2; color: #0e3d42; border-color: #f4efe2; }
+nav.chips a:hover { background: rgba(255,255,255,0.3); color: #fff; }
+main { max-width: 1080px; margin: 0 auto; padding: 1.2rem 1.2rem 2.5rem; }
+.crumb { font-size: 0.8rem; color: var(--ink-soft); margin: 0.2rem 0 0.8rem; }
+.crumb a { color: var(--teal); text-decoration: none; }
+h2 { font-size: 1.3rem; margin: 1.4rem 0 0.4rem; }
+h3 { font-size: 1.02rem; margin: 1rem 0 0.3rem; color: var(--ink); }
+p.lead { max-width: 62ch; color: var(--ink-soft); }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.8rem;
+  margin: 1rem 0;
+}
+.kpi {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 0.8rem 0.95rem;
+}
+.kpi .value { font-size: 1.5rem; font-weight: 700; color: var(--teal); }
+.kpi .label { font-size: 0.8rem; color: var(--ink-soft); }
+.kpi .src { font-size: 0.7rem; color: #9aa39f; margin-top: 0.25rem; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1rem 1.1rem; margin: 1rem 0;
+}
+.card h3 { margin-top: 0; }
+.chart-box { position: relative; }
+.chart-box svg { width: 100%; height: auto; display: block; }
+.chart-tip {
+  position: absolute; pointer-events: none; display: none;
+  background: var(--ink); color: #fff; font-size: 0.75rem; line-height: 1.35;
+  padding: 0.35rem 0.55rem; border-radius: 8px; white-space: nowrap; z-index: 5;
+}
+.legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 0.5rem; font-size: 0.8rem; }
+.legend button {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  background: none; border: none; cursor: pointer; font: inherit; color: var(--ink);
+  padding: 0.15rem 0.3rem; border-radius: 6px;
+}
+.legend button:hover { background: var(--bg); }
+.legend button.off { opacity: 0.35; text-decoration: line-through; }
+.legend .swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+table.data {
+  width: 100%; border-collapse: collapse; font-size: 0.84rem; margin: 0.6rem 0 0.4rem;
+}
+table.data th, table.data td {
+  border-bottom: 1px solid var(--line); padding: 0.4rem 0.55rem; text-align: left;
+}
+table.data th { color: var(--ink-soft); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.4px; }
+table.data td.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.data tr:hover td { background: #fbf8f0; }
+table.data caption { caption-side: bottom; text-align: left; font-size: 0.72rem; color: #9aa39f; padding-top: 0.35rem; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.note { font-size: 0.78rem; color: var(--ink-soft); }
+.src-tag { font-size: 0.72rem; color: #9aa39f; }
+footer.site {
+  border-top: 1px solid var(--line); margin-top: 2rem; padding: 1rem 1.2rem 1.6rem;
+  font-size: 0.78rem; color: var(--ink-soft);
+}
+footer.site .foot-row { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; max-width: 1080px; margin: 0 auto; }
+footer.site a { color: var(--teal); text-decoration: none; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 8px; top: 8px; background: #fff; padding: 6px; z-index: 10; }
+@media (max-width: 720px) {
+  .cols { grid-template-columns: 1fr; }
+  header.site h1 { font-size: 1.2rem; }
+  .kpi .value { font-size: 1.3rem; }
+  main { padding: 0.9rem 0.9rem 2rem; }
+}
